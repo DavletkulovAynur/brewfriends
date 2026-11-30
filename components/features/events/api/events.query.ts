@@ -53,6 +53,8 @@ async function createEvent(input: {
   priceType: "free" | "paid";
   priceAmount: number | null;
   startsAt: string | null;
+  startDate?: string | null;
+  durationMinutes?: number | null;
 }) {
   const response = await fetch("/api/events", {
     method: "POST",
@@ -91,6 +93,8 @@ async function updateEvent(input: {
   priceType: "free" | "paid";
   priceAmount: number | null;
   startsAt: string | null;
+  startDate?: string | null;
+  durationMinutes?: number | null;
 }) {
   const response = await fetch(`/api/events/${encodeURIComponent(input.id)}`, {
     method: "PATCH",

@@ -34,7 +34,9 @@ function toEventPost(row: typeof eventPosts.$inferSelect): Event {
     priceType: row.priceType,
     priceAmount: row.priceAmount,
     startsAt: row.startsAt?.toISOString() ?? null,
-    endsAt: null,
+    endsAt: row.startsAt && row.durationMinutes ? new Date(row.startsAt.getTime() + row.durationMinutes * 60_000).toISOString() : null,
+    startDate: row.startDate,
+    durationMinutes: row.durationMinutes,
     imageUrl: null,
     videoUrl: null,
     color: "amber",
@@ -53,6 +55,8 @@ export const eventRepository = {
         priceType: input.priceType,
         priceAmount: input.priceAmount,
         startsAt: input.startsAt ? new Date(input.startsAt) : null,
+        startDate: input.startDate ?? null,
+        durationMinutes: input.durationMinutes ?? null,
         creatorId,
       })
       .returning();
@@ -113,6 +117,8 @@ export const eventRepository = {
         priceType: input.priceType,
         priceAmount: input.priceAmount,
         startsAt: input.startsAt ? new Date(input.startsAt) : null,
+        startDate: input.startDate ?? null,
+        durationMinutes: input.durationMinutes ?? null,
       })
       .where(and(eq(eventPosts.id, id), eq(eventPosts.creatorId, creatorId)))
       .returning();

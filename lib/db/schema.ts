@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import { MEETUP_INTENTS } from "@/domain/users/meetup-intent";
 import {
   boolean,
+  date,
   integer,
   pgTable,
   real,
@@ -73,6 +74,8 @@ export const eventPosts = pgTable("event_posts", {
     .default("free"),
   priceAmount: integer("price_amount"),
   startsAt: timestamp("starts_at", { withTimezone: true }),
+  startDate: date("start_date"),
+  durationMinutes: integer("duration_minutes"),
   isPrimary: boolean("is_primary").notNull().default(false),
   creatorId: text("creator_id").references(() => users.id, {
     onDelete: "set null",

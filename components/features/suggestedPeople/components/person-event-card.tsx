@@ -9,6 +9,7 @@ export type PersonEvent = {
     id: string;
     title: string;
     startsAt: string | null;
+    startDate?: string | null;
     isConnected?: boolean;
     participants?: EventParticipant[];
 };
@@ -31,7 +32,9 @@ export function PersonEventCard({
     const connection = useSetEventConnectionMutation();
     const startDateTime = event.startsAt
         ? `${dayFormatter.format(new Date(event.startsAt)).replace(".", "").toLocaleUpperCase("ru-RU")} • ${timeFormatter.format(new Date(event.startsAt))}`
-        : null;
+        : event.startDate
+            ? dayFormatter.format(new Date(`${event.startDate}T12:00:00`)).replace(".", "").toLocaleUpperCase("ru-RU")
+            : null;
 
     return (
         <section className="mx-6">

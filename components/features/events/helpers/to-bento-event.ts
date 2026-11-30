@@ -15,7 +15,7 @@ export function toBentoEvent(event: Event): BentoEvent {
     description: event.description || undefined,
     date: start
       ? `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`
-      : null,
+      : event.startDate ?? null,
     time: start
       ? end
         ? `${formatTime(start)}–${formatTime(end)}`

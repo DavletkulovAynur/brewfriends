@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/server/auth/session";
 import { eventService } from "@/server/events/event.service";
+import { isValidEventSchedule } from "@/domain/events/event.logic";
 
 export async function GET(
   _request: Request,
@@ -40,7 +41,12 @@ export async function PATCH(
     priceType?: unknown;
     priceAmount?: unknown;
     startsAt?: unknown;
+    startDate?: unknown;
+    durationMinutes?: unknown;
   };
+  if (!isValidEventSchedule(input.startDate, input.durationMinutes)) {
+    return NextResponse.json({ error: "Некорректная дата или продолжительность встречи" }, { status: 400 });
+  }
   if (
     typeof input.title !== "string" ||
     input.title.trim().length === 0 ||
@@ -93,6 +99,8 @@ export async function PATCH(
     priceType: input.priceType,
     priceAmount: input.priceType === "free" ? null : input.priceAmount as number,
     startsAt,
+    startDate: (input.startDate as string | null | undefined) ?? null,
+    durationMinutes: (input.durationMinutes as number | null | undefined) ?? null,
   });
   if (!event) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });

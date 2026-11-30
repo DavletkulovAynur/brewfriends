@@ -41,6 +41,7 @@ export function PeopleMap() {
                 if (cancelled || !mapContainer.current) return;
 
                 map = createMap(mapContainer.current, { zoomControl: false });
+                map.attributionControl.setPrefix(false);
                 control.zoom({ position: "topright" }).addTo(map);
                 const tiles = tileLayer(`https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=${encodeURIComponent(apiKey)}`, {
                     maxZoom: 19,

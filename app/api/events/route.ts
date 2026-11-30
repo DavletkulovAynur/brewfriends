@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/server/auth/session";
 import { eventService } from "@/server/events/event.service";
+import { isValidEventSchedule } from "@/domain/events/event.logic";
 
 export async function GET() {
   const events = await eventService.list();
@@ -35,7 +36,12 @@ export async function POST(request: Request) {
     priceType?: unknown;
     priceAmount?: unknown;
     startsAt?: unknown;
+    startDate?: unknown;
+    durationMinutes?: unknown;
   };
+  if (!isValidEventSchedule(body.startDate, body.durationMinutes)) {
+    return NextResponse.json({ error: "Некорректная дата или продолжительность встречи" }, { status: 400 });
+  }
   if (
     typeof body.title !== "string" ||
     body.title.trim().length === 0 ||
@@ -88,6 +94,8 @@ export async function POST(request: Request) {
       priceType: body.priceType,
       priceAmount: body.priceType === "free" ? null : body.priceAmount as number,
       startsAt,
+      startDate: (body.startDate as string | null | undefined) ?? null,
+      durationMinutes: (body.durationMinutes as number | null | undefined) ?? null,
     });
 
     return NextResponse.json({ event }, { status: 201 });
