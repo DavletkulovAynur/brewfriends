@@ -33,6 +33,8 @@ export function EventEditForm({ eventId }: { eventId: string }) {
                 priceType: event.priceType ?? "free",
                 priceAmount: event.priceAmount ?? null,
                 startsAt: event.startsAt,
+                startDate: event.startDate ?? null,
+                durationMinutes: event.durationMinutes ?? null,
             }}
             submitLabel="Сохранить"
             isPending={updateEvent.isPending}

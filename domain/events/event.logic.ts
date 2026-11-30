@@ -7,6 +7,20 @@ function parseEventDate(isoDate: string): Date {
   return new Date(year, month - 1, day);
 }
 
+export const EVENT_DURATIONS = [30, 60, 120, 180, 1440] as const;
+
+export function isValidEventSchedule(startDate: unknown, durationMinutes: unknown): boolean {
+  if (startDate !== null && startDate !== undefined) {
+    if (typeof startDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return false;
+    const date = new Date(`${startDate}T00:00:00Z`);
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== startDate) return false;
+  }
+  if (durationMinutes !== null && durationMinutes !== undefined) {
+    if (!startDate || typeof durationMinutes !== "number" || !EVENT_DURATIONS.some((value) => value === durationMinutes)) return false;
+  }
+  return true;
+}
+
 export function formatEventDateLabel(isoDate: string | null, now = new Date()): string {
   if (!isoDate) return "Без даты";
 

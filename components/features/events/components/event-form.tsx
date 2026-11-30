@@ -4,8 +4,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Textarea } from "@/components/ui/textarea";
+import { EventLocationPicker } from "@/components/features/events/components/event-location-picker";
+import { EventPriceField } from "@/components/features/events/components/event-price-field";
+import { EventSchedulePicker } from "@/components/features/events/components/event-schedule-picker";
+import type { EventSchedule } from "@/components/features/events/components/event-schedule-picker";
+import { toLocalDateTimeInput } from "@/components/features/events/helpers/event-schedule";
 import { getTelegramInitData, getTelegramWebApp } from "@/lib/telegram";
 import type { EventPriceType } from "@/domain/events/event.types";
 
@@ -16,6 +20,8 @@ export type EventFormValues = {
     priceType: EventPriceType;
     priceAmount: number | null;
     startsAt: string | null;
+    startDate: string | null;
+    durationMinutes: number | null;
 };
 
 type EventFormProps = {
@@ -27,13 +33,6 @@ type EventFormProps = {
     onSubmit: (values: EventFormValues) => void;
 };
 
-function toLocalInput(value: string | null) {
-    if (!value) return "";
-    const date = new Date(value);
-    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
-    return local.toISOString().slice(0, 16);
-}
-
 export function EventForm({
     initialValues = {
         title: "",
@@ -42,6 +41,8 @@ export function EventForm({
         priceType: "free",
         priceAmount: null,
         startsAt: null,
+        startDate: null,
+        durationMinutes: null,
     },
     submitLabel,
     isPending,
@@ -52,11 +53,13 @@ export function EventForm({
     const router = useRouter();
     const [title, setTitle] = useState(initialValues.title);
     const [description, setDescription] = useState(initialValues.description);
-    const [location, setLocation] = useState(initialValues.location);
+    const [location, setLocation] = useState(initialValues.location === "Место пока не указано" ? "" : initialValues.location);
     const [priceType, setPriceType] = useState<EventPriceType>(initialValues.priceType);
     const [priceAmount, setPriceAmount] = useState(initialValues.priceAmount?.toString() ?? "");
-    const [startsAt, setStartsAt] = useState(toLocalInput(initialValues.startsAt));
+    const [startsAt, setStartsAt] = useState(toLocalDateTimeInput(initialValues.startsAt));
+    const [selectedDate, setSelectedDate] = useState(initialValues.startDate ?? toLocalDateTimeInput(initialValues.startsAt).slice(0, 10));
     const [hasTelegramBackButton, setHasTelegramBackButton] = useState(false);
+    const [durationMinutes, setDurationMinutes] = useState<number | null>(initialValues.durationMinutes);
 
     useEffect(() => {
         const backButton = getTelegramWebApp()?.BackButton;
@@ -83,11 +86,13 @@ export function EventForm({
             priceType,
             priceAmount: priceType === "free" ? null : Number(priceAmount),
             startsAt: startsAt ? new Date(startsAt).toISOString() : null,
+            startDate: selectedDate || null,
+            durationMinutes,
         });
     }
 
     return (
-        <div className="flex flex-1 flex-col gap-6 p-6 pt-4">
+        <div className="flex flex-1 flex-col gap-6 p-4 pt-4">
             <form onSubmit={handleSubmit} className="flex flex-col gap-6">
                 <header className="flex min-h-9 items-center justify-between gap-3">
                     {hasTelegramBackButton ? <span /> : (
@@ -109,6 +114,21 @@ export function EventForm({
                     </Button>
                 </header>
 
+                <section className="relative isolate -mx-4 -mt-2 overflow-hidden px-4 pb-2 pt-3" aria-labelledby="event-form-heading">
+                    <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 size-64 overflow-hidden">
+                        <div className="absolute -right-16 top-6 size-56 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(59,130,246,0.2),rgba(59,130,246,0.04)_62%,transparent_70%)]" />
+                        <div className="absolute -right-20 top-24 size-52 rounded-full border-[34px] border-blue-500/10" />
+                        <div className="absolute right-32 top-28 h-7 w-2 rotate-[-28deg] rounded-full bg-blue-500" />
+                        <div className="absolute right-40 top-36 h-5 w-2 rotate-[-48deg] rounded-full bg-blue-500/80" />
+                    </div>
+                    <h1 id="event-form-heading" className="max-w-[72%] text-4xl font-bold leading-[1.05] text-foreground">
+                        Новая встреча
+                    </h1>
+                    <p className="mt-3 max-w-[75%] text-base leading-6 text-muted-foreground">
+                        Расскажите, какую встречу хотите организовать
+                    </p>
+                </section>
+
                 <section className="flex min-w-0 flex-col gap-2">
                     <Input
                         id="event-title"
@@ -116,7 +136,7 @@ export function EventForm({
                         maxLength={100}
                         value={title}
                         onChange={(event) => setTitle(event.target.value)}
-                        placeholder="Основной title"
+                        placeholder="Как назовём встречу?"
                     />
                 </section>
 
@@ -135,80 +155,54 @@ export function EventForm({
                     </p>
                 </section>
 
-                <section className="flex min-w-0 flex-col gap-2">
-                    <label htmlFor="event-location" className="text-sm font-semibold">
-                        Место <span className="font-normal text-muted-foreground">Необязательно</span>
-                    </label>
-                    <Input
-                        id="event-location"
-                        maxLength={200}
-                        value={location}
-                        onChange={(event) => setLocation(event.target.value)}
-                        placeholder="Например, Гостиный двор"
-                    />
-                </section>
+                <div>
+                    <div className="rounded-xl border border-border bg-card p-2">
+                        <EventSchedulePicker
+                            startDate={selectedDate}
+                            startsAt={startsAt}
+                            durationMinutes={durationMinutes}
+                            onChange={(schedule: EventSchedule) => {
+                                setSelectedDate(schedule.startDate);
+                                setStartsAt(schedule.startsAt);
+                                setDurationMinutes(schedule.durationMinutes);
+                            }}
+                        />
 
-                <section className="flex min-w-0 flex-col gap-2">
-                    <label className="text-sm font-semibold">Стоимость</label>
-                    <ToggleGroup
-                        type="single"
-                        value={priceType}
-                        onValueChange={(value) => {
-                            if (value === "free" || value === "paid") setPriceType(value);
-                        }}
-                        aria-label="Стоимость встречи"
-                        className="h-14 w-full grid-cols-2 rounded-full border border-border bg-background p-1"
-                    >
-                        <ToggleGroupItem
-                            value="paid"
-                            className="h-full flex-1 rounded-full px-3 text-base data-[state=on]:bg-primary/10 data-[state=on]:text-foreground"
-                        >
-                            Платно
-                        </ToggleGroupItem>
-                        <ToggleGroupItem
-                            value="free"
-                            className="h-full flex-1 rounded-full px-3 text-base data-[state=on]:bg-primary/10 data-[state=on]:text-foreground"
-                        >
-                            Бесплатно
-                        </ToggleGroupItem>
-                    </ToggleGroup>
-                    {priceType !== "free" ? (
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="event-price-amount" className="text-sm font-medium">
-                                Сумма, ₽
-                            </label>
-                            <Input
-                                id="event-price-amount"
-                                type="number"
-                                inputMode="numeric"
-                                min={1}
-                                step={1}
-                                required
-                                value={priceAmount}
-                                onChange={(event) => setPriceAmount(event.target.value)}
-                                placeholder="Например, 500"
-                            />
-                        </div>
-                    ) : null}
-                </section>
+
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                        Когда? Необязательно
+                    </span>
+                </div>
+
+
+                <div>
+                    <div className="rounded-xl border border-border bg-card p-4">
+                        <EventLocationPicker value={location} onChange={setLocation} />
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                        Место Необязательно
+                    </span>
+                </div>
+
+
+                <div>
+                    <div className="rounded-xl border border-border bg-card p-4">
+                        <EventPriceField
+                            priceType={priceType}
+                            priceAmount={priceAmount}
+                            onPriceTypeChange={setPriceType}
+                            onPriceAmountChange={setPriceAmount}
+                        />
+                    </div>
+                    <span className="text-xs text-muted-foreground">
+                        Стоимость
+                    </span>
+                </div>
 
 
 
-                <section className="flex flex-col gap-2">
-                    <label htmlFor="event-starts-at" className="text-sm font-semibold">
-                        Когда? <span className="font-normal text-muted-foreground">Необязательно</span>
-                    </label>
-                    <Input
-                        id="event-starts-at"
-                        type="datetime-local"
-                        value={startsAt}
-                        onChange={(event) => setStartsAt(event.target.value)}
-                        className="max-w-full box-border appearance-none overflow-hidden text-base shadow-sm md:text-base"
-                    />
-                    <p className="text-xs text-muted-foreground">
-                        Оставь пустым, если дата и время пока не определены.
-                    </p>
-                </section>
+
 
                 {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
             </form>

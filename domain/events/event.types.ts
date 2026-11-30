@@ -10,6 +10,8 @@ export type Event = {
   priceAmount?: number | null;
   startsAt: string | null;
   endsAt: string | null;
+  startDate?: string | null;
+  durationMinutes?: number | null;
   imageUrl: string | null;
   videoUrl: string | null;
   color: EventColor;
@@ -39,4 +41,6 @@ export type CreateEventInput = {
   priceType: EventPriceType;
   priceAmount: number | null;
   startsAt: string | null;
+  startDate?: string | null;
+  durationMinutes?: number | null;
 };
