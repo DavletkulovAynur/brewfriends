@@ -22,6 +22,7 @@ export function EventConnectionsList({ eventId, count }: EventConnectionsListPro
                 size="sm"
                 disabled={count === 0}
                 onClick={() => setOpen((value) => !value)}
+                className="text-white hover:bg-white/15 hover:text-white disabled:text-white/85 disabled:opacity-100"
             >
                 <Users aria-hidden /> Откликнулись: {count}
             </Button>

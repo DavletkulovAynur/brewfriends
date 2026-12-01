@@ -44,9 +44,7 @@ export function PersonCircle({
 
       <div className="w-full text-center">
         <p className="truncate text-xs font-medium">{name}</p>
-        <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
-          {MEETUP_INTENT_SHORT_LABELS[meetupIntent]}
-        </p>
+
         {status ? (
           <p className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
             {status}

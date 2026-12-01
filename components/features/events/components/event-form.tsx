@@ -92,39 +92,27 @@ export function EventForm({
     }
 
     return (
-        <div className="flex flex-1 flex-col gap-6 p-4 pt-4">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <div className="relative flex flex-1 flex-col gap-6 p-4 pt-4">
+            <div aria-hidden="true" className="pointer-events-none absolute right-0 top-16 z-0 h-44 w-36">
+                <div className="absolute right-0 top-0 size-32 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(59,130,246,0.2),rgba(59,130,246,0.04)_62%,transparent_70%)]" />
+                <div className="absolute bottom-2 right-3 size-24 rounded-full border-[16px] border-blue-500/10" />
+                <div className="absolute right-7 top-7 h-7 w-2 rotate-[-28deg] rounded-full bg-blue-500" />
+                <div className="absolute right-12 top-16 h-5 w-2 rotate-[-48deg] rounded-full bg-blue-500/80" />
+            </div>
+            <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-2">
                 <header className="flex min-h-9 items-center justify-between gap-3">
                     {hasTelegramBackButton ? <span /> : (
                         <Button type="button" variant="ghost" onClick={() => router.push(cancelHref)}>
                             Назад
                         </Button>
                     )}
-                    <Button
-                        type="submit"
-                        variant="secondary"
-                        disabled={
-                            isPending ||
-                            !title.trim() ||
-                            !description.trim() ||
-                            (priceType !== "free" && (!priceAmount || !Number.isSafeInteger(Number(priceAmount))))
-                        }
-                    >
-                        {isPending ? "Сохраняем..." : submitLabel}
-                    </Button>
                 </header>
 
-                <section className="relative isolate -mx-4 -mt-2 overflow-hidden px-4 pb-2 pt-3" aria-labelledby="event-form-heading">
-                    <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-20 -z-10 size-64 overflow-hidden">
-                        <div className="absolute -right-16 top-6 size-56 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(59,130,246,0.2),rgba(59,130,246,0.04)_62%,transparent_70%)]" />
-                        <div className="absolute -right-20 top-24 size-52 rounded-full border-[34px] border-blue-500/10" />
-                        <div className="absolute right-32 top-28 h-7 w-2 rotate-[-28deg] rounded-full bg-blue-500" />
-                        <div className="absolute right-40 top-36 h-5 w-2 rotate-[-48deg] rounded-full bg-blue-500/80" />
-                    </div>
-                    <h1 id="event-form-heading" className="max-w-[72%] text-4xl font-bold leading-[1.05] text-foreground">
+                <section className="relative isolate -mx-4 -mt-2 overflow-hidden px-4 pb-4 pt-4" aria-labelledby="event-form-heading">
+                    <h1 id="event-form-heading" className="relative z-10 max-w-[72%] text-4xl font-bold leading-[1.05] text-foreground">
                         Новая встреча
                     </h1>
-                    <p className="mt-3 max-w-[75%] text-base leading-6 text-muted-foreground">
+                    <p className="relative z-10 mt-3 max-w-[75%] text-base leading-6 text-muted-foreground">
                         Расскажите, какую встречу хотите организовать
                     </p>
                 </section>
@@ -140,7 +128,7 @@ export function EventForm({
                     />
                 </section>
 
-                <section className="flex min-w-0 flex-col gap-2">
+                <section className="flex min-w-0 flex-col gap-2 mb-4">
 
                     <Textarea
                         id="event-description"
@@ -155,7 +143,7 @@ export function EventForm({
                     </p>
                 </section>
 
-                <div>
+                <div className="mb-4">
                     <div className="rounded-xl border border-border bg-card p-2">
                         <EventSchedulePicker
                             startDate={selectedDate}
@@ -176,7 +164,7 @@ export function EventForm({
                 </div>
 
 
-                <div>
+                <div className="mb-4">
                     <div className="rounded-xl border border-border bg-card p-4">
                         <EventLocationPicker value={location} onChange={setLocation} />
                     </div>
@@ -186,7 +174,7 @@ export function EventForm({
                 </div>
 
 
-                <div>
+                <div className="mb-4">
                     <div className="rounded-xl border border-border bg-card p-4">
                         <EventPriceField
                             priceType={priceType}
@@ -205,6 +193,20 @@ export function EventForm({
 
 
                 {error ? <p role="alert" className="text-sm text-destructive">{error}</p> : null}
+                <Button
+                    type="submit"
+                    variant="secondary"
+                    className="w-full"
+                    size="xl"
+                    disabled={
+                        isPending ||
+                        !title.trim() ||
+                        !description.trim() ||
+                        (priceType !== "free" && (!priceAmount || !Number.isSafeInteger(Number(priceAmount))))
+                    }
+                >
+                    {isPending ? "Сохраняем..." : submitLabel}
+                </Button>
             </form>
         </div>
     );
