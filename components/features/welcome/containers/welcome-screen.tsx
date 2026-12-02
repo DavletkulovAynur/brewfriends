@@ -13,7 +13,7 @@ export function WelcomeScreen() {
 
     return (
         <main className="min-h-dvh bg-[#f3e8d5] text-[#1c2922]">
-            <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col bg-[#f3e8d5]">
+            <div className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col bg-[#f8f8f8]">
                 <WelcomeHero />
 
                 <div className="flex flex-1 flex-col px-6 pb-[max(24px,env(safe-area-inset-bottom))] sm:px-8">
