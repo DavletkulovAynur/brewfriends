@@ -1,7 +1,7 @@
 import { PersonAvatar } from "@/common/people/components/person-avatar";
 import type { MeetupIntent } from "@/domain/users/meetup-intent";
 import { MEETUP_INTENT_EMOJIS } from "@/domain/users/meetup-intent";
-import { MEETUP_INTENT_COLORS, MEETUP_INTENT_SHORT_LABELS } from "@/common/people/constants/meetup-intent-colors";
+import { MEETUP_INTENT_SHORT_LABELS } from "@/common/people/constants/meetup-intent-colors";
 
 type PersonCircleProps = {
   name: string;
@@ -26,12 +26,12 @@ export function PersonCircle({
       onClick={onClick}
       className="flex w-[76px] shrink-0 flex-col items-center gap-2"
     >
-      <div className="relative h-[100px] w-[72px] rounded-full bg-zinc-300 p-[2px] dark:bg-zinc-700">
+      <div className="relative h-[100px] w-[72px] rounded-full  p-[2px] ">
         <div
           className="relative flex h-full w-full items-start justify-center overflow-hidden rounded-full pt-4 text-3xl"
           aria-label={MEETUP_INTENT_SHORT_LABELS[meetupIntent]}
           title={MEETUP_INTENT_SHORT_LABELS[meetupIntent]}
-          style={{ backgroundColor: MEETUP_INTENT_COLORS[meetupIntent] }}
+          style={{ backgroundColor: "#e7f1ff" }}
         >
           <span aria-hidden="true">{MEETUP_INTENT_EMOJIS[meetupIntent]}</span>
         </div>

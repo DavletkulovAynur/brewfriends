@@ -88,13 +88,17 @@ export function InterestCreateForm() {
 
     return (
         <form onSubmit={submit} className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-5 pb-28">
-            <section aria-labelledby="popular-interests-title" className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
-                    <h2 id="popular-interests-title" className="text-base font-semibold">
-                        Популярные варианты
-                    </h2>
-                </div>
-                <div className="grid grid-cols-3 gap-2.5">
+            <section aria-labelledby="popular-interests-title" className="flex flex-col gap-5 rounded-[28px] bg-white p-5">
+                <h2 id="popular-interests-title" aria-live="polite" className="min-h-8 text-base text-[#687797]">
+                    {quickInterests.find((interest) => interest.id === selectedQuickInterest)?.inputTitle
+                        ?? (selectedQuickInterest === "custom" ? "Свой вариант" : activity || "Выбери активность")}
+                </h2>
+                <div
+                    role="group"
+                    aria-label="Выбрать популярную активность"
+                    tabIndex={0}
+                    className="flex snap-x snap-mandatory items-center gap-3 overflow-x-auto overscroll-x-contain pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
                     {quickInterests.map((interest) => (
                         <button
                             key={interest.id}
@@ -104,10 +108,12 @@ export function InterestCreateForm() {
                                 setActivity(interest.inputTitle);
                                 setSelectedQuickInterest(interest.id);
                             }}
-                            className={`flex min-h-20 min-w-0 flex-col items-start justify-center gap-1.5 rounded-2xl px-3 py-2.5 text-left transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${interest.color} ${selectedQuickInterest === interest.id ? "ring-2 ring-foreground/70" : ""}`}
+                            title={interest.title}
+                            className={`flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedQuickInterest === interest.id ? "ring-2 ring-[#171717] ring-offset-2" : ""}`}
                         >
-                            <span className="text-2xl leading-none" aria-hidden="true">{interest.icon}</span>
-                            <span className="text-[13px] font-medium leading-tight">{interest.title}</span>
+                            <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-[#e7f1ff] text-3xl leading-none">
+                                {interest.icon}
+                            </span>
                         </button>
                     ))}
                     <button
@@ -117,10 +123,11 @@ export function InterestCreateForm() {
                             setActivity("");
                             setSelectedQuickInterest("custom");
                         }}
-                        className={`flex min-h-20 min-w-0 flex-col items-start justify-center gap-1.5 rounded-2xl border border-dashed border-border bg-white px-3 py-2.5 text-left transition-colors hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedQuickInterest === "custom" ? "ring-2 ring-foreground/70" : ""}`}
+                        aria-label="Свой вариант"
+                        title="Свой вариант"
+                        className={`flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedQuickInterest === "custom" ? "ring-2 ring-[#171717] ring-offset-2" : ""}`}
                     >
-                        <span className="text-2xl leading-none" aria-hidden="true">✍️</span>
-                        <span className="text-[13px] font-medium leading-tight">Свой вариант</span>
+                        <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-[#e7f1ff] text-3xl leading-none">✍️</span>
                     </button>
                 </div>
             </section>

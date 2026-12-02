@@ -8,7 +8,6 @@ import { InterestsSettingsLink } from "@/components/features/interests/container
 import { SettingsLinks } from "@/components/shared/settings-links";
 import type { ProfileFormState } from "@/components/features/profile/types/profile.types";
 import { DEFAULT_MEETUP_INTENT, MEETUP_INTENTS, MEETUP_INTENT_EMOJIS, MEETUP_INTENT_LABELS } from "@/domain/users/meetup-intent";
-import { MEETUP_INTENT_COLORS } from "@/common/people/constants/meetup-intent-colors";
 
 type ProfileFormProps = {
     form: ProfileFormState;
@@ -89,7 +88,7 @@ export function ProfileForm({
                             <span
                                 aria-hidden="true"
                                 className="flex h-9 w-9 items-center justify-center rounded-full text-2xl sm:h-12 sm:w-12 sm:text-3xl"
-                                style={{ backgroundColor: MEETUP_INTENT_COLORS[intent] }}
+                                style={{ backgroundColor: "#e7f1ff" }}
                             >
                                 {MEETUP_INTENT_EMOJIS[intent]}
                             </span>
