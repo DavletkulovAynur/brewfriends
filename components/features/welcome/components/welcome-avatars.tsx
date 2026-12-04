@@ -8,7 +8,7 @@ const icons = [
 
 export function WelcomeAvatars() {
     return (
-        <div aria-hidden="true" className="mx-auto mb-4 flex w-full max-w-[360px] items-center justify-between gap-2 pt-4">
+        <div aria-hidden="true" className="mx-auto mb-4 flex w-full max-w-[390px] items-center justify-between gap-2 pt-4">
             {icons.map((icon) => (
                 <div
                     key={icon.emoji}

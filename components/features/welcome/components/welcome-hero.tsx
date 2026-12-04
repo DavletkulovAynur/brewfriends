@@ -5,7 +5,7 @@ export function WelcomeHero() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-bottom bg-no-repeat"
                 style={{
-                    backgroundImage: "url('/preview.png')",
+                    backgroundImage: "url('/preview.webp')",
                     backgroundSize: "100% auto",
                 }}
             />

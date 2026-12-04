@@ -22,12 +22,12 @@ vi.mock("@/server/profile/interests.service", () => ({
 }));
 
 const users: User[] = [
-  { id: "host", name: "Host", status: "Hosting", visibility: "everyone", visibleToUserIds: [], interests: [], meetupIntent: "learn_together" },
-  { id: "public", name: "Public", status: "", visibility: "everyone", visibleToUserIds: [], interests: [], avatarUrl: "public.jpg", meetupIntent: "coffee_chat" },
-  { id: "private", name: "Private", status: "", visibility: "selected", visibleToUserIds: ["viewer"], interests: [], meetupIntent: "just_browsing" },
-  { id: "hidden", name: "Hidden", status: "", visibility: "selected", visibleToUserIds: [], interests: [], meetupIntent: "just_browsing" },
-  { id: "viewer", name: "Viewer", status: "", visibility: "selected", visibleToUserIds: [], interests: [], meetupIntent: "just_browsing" },
-  { id: "not-connected", name: "Not connected", status: "", visibility: "everyone", visibleToUserIds: [], interests: [], meetupIntent: "book_chat" },
+  { id: "host", name: "Host", status: "Hosting", visibility: "everyone", visibleToUserIds: [], interests: [], meetupIntent: "open_to_new" },
+  { id: "public", name: "Public", status: "", visibility: "everyone", visibleToUserIds: [], interests: [], avatarUrl: "public.jpg", meetupIntent: "open_to_meet" },
+  { id: "private", name: "Private", status: "", visibility: "selected", visibleToUserIds: ["viewer"], interests: [], meetupIntent: "open_to_new" },
+  { id: "hidden", name: "Hidden", status: "", visibility: "selected", visibleToUserIds: [], interests: [], meetupIntent: "open_to_new" },
+  { id: "viewer", name: "Viewer", status: "", visibility: "selected", visibleToUserIds: [], interests: [], meetupIntent: "open_to_new" },
+  { id: "not-connected", name: "Not connected", status: "", visibility: "everyone", visibleToUserIds: [], interests: [], meetupIntent: "want_to_chat" },
 ];
 
 const event: Event = {

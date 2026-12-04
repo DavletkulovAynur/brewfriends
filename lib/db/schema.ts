@@ -20,7 +20,7 @@ export const users = pgTable(
     avatarUrl: text("avatar_url"),
     meetupIntent: text("meetup_intent", { enum: MEETUP_INTENTS })
       .notNull()
-      .default("just_browsing"),
+      .default("open_to_new"),
     name: text("name").notNull(),
     profileName: text("profile_name"),
     status: text("status").notNull().default(""),

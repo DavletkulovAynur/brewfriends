@@ -14,11 +14,11 @@ describe("profile form state", () => {
       visibility: "selected",
       visibleToUserIds: ["user-2"],
       interests: [],
-      meetupIntent: "series_chat",
+      meetupIntent: "want_to_chat",
     };
 
     expect(toProfileFormState(user).isVisible).toBe(false);
-    expect(toProfileFormState(user).meetupIntent).toBe("series_chat");
+    expect(toProfileFormState(user).meetupIntent).toBe("want_to_chat");
   });
 
   it("hides the profile from everyone when the toggle is off", () => {
@@ -27,13 +27,13 @@ describe("profile form state", () => {
         name: "Aynur",
         status: "Coffee",
         isVisible: false,
-        meetupIntent: "series_chat",
+        meetupIntent: "want_to_chat",
       }),
     ).toEqual({
       status: "Coffee",
       visibility: "selected",
       visibleToUserIds: [],
-      meetupIntent: "series_chat",
+      meetupIntent: "want_to_chat",
     });
   });
 
@@ -43,13 +43,13 @@ describe("profile form state", () => {
         name: "Aynur",
         status: "Coffee",
         isVisible: true,
-        meetupIntent: "coffee_chat",
+        meetupIntent: "open_to_meet",
       }),
     ).toEqual({
       status: "Coffee",
       visibility: "everyone",
       visibleToUserIds: [],
-      meetupIntent: "coffee_chat",
+      meetupIntent: "open_to_meet",
     });
   });
 });
