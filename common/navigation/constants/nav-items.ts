@@ -1,8 +1,8 @@
-import { Home, Settings, Users } from "lucide-react";
+import { Home, Map, UserRound } from "lucide-react";
 import type { NavigationItem } from "@/common/navigation/types/navigation.types";
 
 export const NAV_ITEMS: NavigationItem[] = [
-  { href: "/home", label: "Home", icon: Home },
-  { href: "/people", label: "People", icon: Users },
-  { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/home", label: "Дом", icon: Home },
+  { href: "/people", label: "Карта", icon: Map },
+  { href: "/settings", label: "Профиль", icon: UserRound },
 ];
