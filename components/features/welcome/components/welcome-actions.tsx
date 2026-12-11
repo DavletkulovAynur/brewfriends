@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,13 +14,21 @@ export function WelcomeActions({
     onAcceptedTermsChange,
     onContinue,
 }: WelcomeActionsProps) {
+    const [showTermsWarning, setShowTermsWarning] = useState(false);
+
     return (
         <div className="pt-8">
             <div className="flex justify-center">
                 <Button
                     type="button"
-                    disabled={!acceptedTerms}
-                    onClick={onContinue}
+                    onClick={() => {
+                        if (!acceptedTerms) {
+                            setShowTermsWarning(true);
+                            return;
+                        }
+
+                        onContinue();
+                    }}
                     size="xl"
                     className="w-[90%]"
                 >
@@ -32,7 +41,11 @@ export function WelcomeActions({
                     <Checkbox
                         id="terms"
                         checked={acceptedTerms}
-                        onCheckedChange={(checked) => onAcceptedTermsChange(checked === true)}
+                        onCheckedChange={(checked) => {
+                            const accepted = checked === true;
+                            onAcceptedTermsChange(accepted);
+                            if (accepted) setShowTermsWarning(false);
+                        }}
                         className="border-[#7c877d]"
                     />
                     <label htmlFor="terms" className="cursor-pointer">
@@ -45,6 +58,11 @@ export function WelcomeActions({
                 >
                     с условиями использования Brewfriends.
                 </Link>
+                {showTermsWarning && (
+                    <p role="alert" className="text-center text-[13px] leading-5 text-red-600">
+                        Для продолжения прими условия использования.
+                    </p>
+                )}
             </div>
         </div>
     );

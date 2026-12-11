@@ -7,6 +7,7 @@ export function WelcomeHero() {
                 style={{
                     backgroundImage: "url('/preview.webp')",
                     backgroundSize: "100% auto",
+                    backgroundPosition: "center calc(100% - 16px)",
                 }}
             />
         </section>

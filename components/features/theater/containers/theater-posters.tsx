@@ -33,17 +33,17 @@ export function TheaterPosters() {
 
     return (
         <section className="flex flex-col gap-3">
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-50 sm:text-2xl">
+            <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
                 Спектакли и мюзиклы
             </h2>
             <div className="overflow-hidden rounded-[28px] bg-white text-zinc-900 shadow-sm dark:bg-card dark:text-card-foreground">
                 {performances.map((performance) => (
-                    <article key={performance.title} className="border-b border-zinc-200 p-4 last:border-b-0 dark:border-zinc-700 sm:p-5">
+                    <article key={performance.title} className="border-b border-zinc-200 p-4 last:border-b-0 dark:border-zinc-700">
                         <button
                             type="button"
                             onClick={() => setSelectedPerformance(performance)}
                             aria-label={`Подробнее: ${performance.title}`}
-                            className="grid w-full grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:grid-cols-[230px_minmax(0,1fr)] sm:gap-6"
+                            className="grid w-full grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                         >
                             <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-muted">
 
@@ -59,13 +59,13 @@ export function TheaterPosters() {
                                 <Badge variant="secondary">
                                     {performance.format}
                                 </Badge>
-                                <h3 className="mt-3 text-lg  font-semibold leading-tight sm:mt-5 sm:text-3xl">
+                                <h3 className="mt-3 break-words text-xl font-semibold leading-tight">
                                     {performance.title}
                                 </h3>
-                                <p className="mt-3 text-sm font-semibold text-sky-600 sm:mt-5 sm:text-xl">
+                                <p className="mt-4 break-words text-base font-semibold text-sky-600">
                                     {performance.date} · {performance.showtime}
                                 </p>
-                                <p className="mt-3 text-sm text-zinc-500 sm:mt-5 sm:text-lg dark:text-zinc-400">
+                                <p className="mt-4 break-words text-base text-zinc-500 dark:text-zinc-400">
                                     {performance.venue}
                                 </p>
 

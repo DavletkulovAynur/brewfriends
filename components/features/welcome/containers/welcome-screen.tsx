@@ -6,6 +6,7 @@ import { WelcomeActions } from "@/components/features/welcome/components/welcome
 import { WelcomeAvatars } from "@/components/features/welcome/components/welcome-avatars";
 import { WelcomeHero } from "@/components/features/welcome/components/welcome-hero";
 import { WelcomeIntro } from "@/components/features/welcome/components/welcome-intro";
+import { TERMS_CONSENT_COOKIE, TERMS_CONSENT_MAX_AGE } from "@/lib/terms-consent";
 
 export function WelcomeScreen() {
     const router = useRouter();
@@ -22,7 +23,11 @@ export function WelcomeScreen() {
                     <WelcomeActions
                         acceptedTerms={acceptedTerms}
                         onAcceptedTermsChange={setAcceptedTerms}
-                        onContinue={() => router.push("/home")}
+                        onContinue={() => {
+                            const secure = window.location.protocol === "https:" ? "; secure" : "";
+                            document.cookie = `${TERMS_CONSENT_COOKIE}=1; path=/; max-age=${TERMS_CONSENT_MAX_AGE}; samesite=lax${secure}`;
+                            router.push("/home");
+                        }}
                     />
                 </div>
             </div>
