@@ -83,13 +83,6 @@ export function InterestsList() {
                 <div className="relative z-10 flex flex-1 flex-col">
                     <header className="flex flex-col gap-5">
                         <h1 className="text-3xl font-bold text-[#11172c] sm:text-4xl">Мои интересы</h1>
-                        <div className="flex flex-wrap gap-2">
-                            <span className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0868f7] px-4 text-sm font-semibold text-white shadow-[0_7px_18px_rgba(8,104,247,0.2)]">
-                                <Heart aria-hidden="true" className="size-5 fill-current" />
-                                Интересы
-                                <span className="grid size-7 place-items-center rounded-full bg-white text-sm font-bold text-[#0868f7]">{interests.length}</span>
-                            </span>
-                        </div>
                     </header>
 
                     {interestsQuery.isLoading ? (

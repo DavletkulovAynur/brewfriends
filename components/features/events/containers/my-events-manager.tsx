@@ -92,19 +92,6 @@ export function MyEventsManager() {
                         <div className="flex items-center justify-between gap-3">
                             <h2 className="text-3xl font-bold tracking-normal text-[#11172c] sm:text-4xl">Мои события</h2>
                         </div>
-
-                        <div className="flex flex-wrap gap-2">
-                            <span className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0868f7] px-4 text-sm font-semibold text-white shadow-[0_7px_18px_rgba(8,104,247,0.2)]">
-                                <Clock3 aria-hidden="true" className="size-5" />
-                                Без даты
-                                <span className="grid size-7 place-items-center rounded-full bg-white text-sm font-bold text-[#0868f7]">{undatedEventsCount}</span>
-                            </span>
-                            <span className="inline-flex h-11 items-center gap-2 rounded-full bg-white/85 px-4 text-sm font-semibold text-[#5b6b91] shadow-[0_5px_16px_rgba(67,100,170,0.08)]">
-                                <Star aria-hidden="true" className="size-5 fill-[#f56c68] text-[#f56c68]" />
-                                Главная встреча
-                                {hasPrimaryEvent ? <span className="sr-only">выбрана</span> : null}
-                            </span>
-                        </div>
                     </header>
 
                     {eventsQuery.error ? <p role="alert" className="mt-5 text-sm text-destructive">{eventsQuery.error.message}</p> : null}

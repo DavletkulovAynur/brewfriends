@@ -65,7 +65,7 @@ export function InterestCreateForm() {
     }, [router]);
 
     const [activity, setActivity] = useState("");
-    const [selectedQuickInterest, setSelectedQuickInterest] = useState<string | null>("custom");
+    const [selectedQuickInterest, setSelectedQuickInterest] = useState<string | null>(null);
     const [description, setDescription] = useState("");
     const [participation, setParticipation] = useState<InterestParticipation>("looking_for_company");
     const createMutation = useMutation({
@@ -88,8 +88,8 @@ export function InterestCreateForm() {
 
     return (
         <form onSubmit={submit} className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-5 pb-28">
-            <section aria-labelledby="popular-interests-title" className="flex flex-col gap-5 rounded-[28px] bg-white p-5">
-                <h2 id="popular-interests-title" aria-live="polite" className="min-h-8 text-base text-[#687797]">
+            <section aria-labelledby="popular-interests-title" className="flex flex-col gap-2 rounded-[28px] bg-white p-5">
+                <h2 id="popular-interests-title" aria-live="polite" className="min-h-8 truncate text-base text-[#687797]">
                     {quickInterests.find((interest) => interest.id === selectedQuickInterest)?.inputTitle
                         ?? (selectedQuickInterest === "custom" ? "Свой вариант" : activity || "Выбери активность")}
                 </h2>
@@ -109,9 +109,9 @@ export function InterestCreateForm() {
                                 setSelectedQuickInterest(interest.id);
                             }}
                             title={interest.title}
-                            className={`flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedQuickInterest === interest.id ? "ring-2 ring-[#171717] ring-offset-2" : ""}`}
+                            className="flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                            <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-[#e7f1ff] text-3xl leading-none">
+                            <span aria-hidden="true" className={`flex size-14 items-center justify-center rounded-full text-3xl leading-none ${selectedQuickInterest === interest.id ? "bg-[#e7f1ff]" : "bg-white"}`}>
                                 {interest.icon}
                             </span>
                         </button>
@@ -125,9 +125,9 @@ export function InterestCreateForm() {
                         }}
                         aria-label="Свой вариант"
                         title="Свой вариант"
-                        className={`flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${selectedQuickInterest === "custom" ? "ring-2 ring-[#171717] ring-offset-2" : ""}`}
+                        className="flex size-16 shrink-0 snap-start items-center justify-center rounded-full transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                        <span aria-hidden="true" className="flex size-14 items-center justify-center rounded-full bg-[#e7f1ff] text-3xl leading-none">✍️</span>
+                        <span aria-hidden="true" className={`flex size-14 items-center justify-center rounded-full text-3xl leading-none ${selectedQuickInterest === "custom" ? "bg-[#e7f1ff]" : "bg-white"}`}>✍️</span>
                     </button>
                 </div>
             </section>
@@ -181,7 +181,7 @@ export function InterestCreateForm() {
                                 <Icon className="size-5" aria-hidden="true" />
                             </span>
                             <span className="min-w-0 flex-1">
-                                <span className="block text-sm font-semibold leading-snug">{title}</span>
+                                <span className="block truncate text-sm font-semibold leading-snug">{title}</span>
                                 <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">{optionDescription}</span>
                             </span>
                             <span className={`flex size-6 shrink-0 items-center justify-center rounded-full border ${isSelected ? "border-primary bg-primary text-white" : "border-zinc-300 text-transparent"}`}>
