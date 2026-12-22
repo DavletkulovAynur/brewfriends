@@ -62,7 +62,7 @@ export function PeopleMap() {
                     const cafeMarker = marker([cafe.coordinates[1], cafe.coordinates[0]], {
                         title: `Открыть: ${cafe.name}`,
                         icon: divIcon({
-                            className: "grid size-11 cursor-pointer place-items-center rounded-full border-2 border-white bg-[#1d92d2] text-xl shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e1621]",
+                            className: "grid size-11 cursor-pointer place-items-center rounded-full border-2 border-white bg-[#1996CC] text-xl shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06194B]",
                             html: '<span class="flex h-full w-full items-center justify-center">☕</span>',
                             iconSize: [44, 44],
                             iconAnchor: [22, 22],

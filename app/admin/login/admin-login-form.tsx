@@ -50,7 +50,7 @@ export function AdminLoginForm() {
                 Логин
                 <input
                     autoComplete="username"
-                    className="h-12 w-full rounded-md border border-stone-300 bg-white px-3 text-base outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                    className="h-12 w-full rounded-md border border-stone-300 bg-white px-3 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     name="username"
                     required
                 />
@@ -59,7 +59,7 @@ export function AdminLoginForm() {
                 Пароль
                 <input
                     autoComplete="current-password"
-                    className="h-12 w-full rounded-md border border-stone-300 bg-white px-3 text-base outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                    className="h-12 w-full rounded-md border border-stone-300 bg-white px-3 text-base outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     name="password"
                     required
                     type="password"
@@ -71,7 +71,7 @@ export function AdminLoginForm() {
                 </p>
             ) : null}
             <button
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-emerald-800 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-wait disabled:opacity-60"
                 disabled={isSubmitting}
                 type="submit"
             >

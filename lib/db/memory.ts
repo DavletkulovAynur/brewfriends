@@ -2,7 +2,7 @@ import type { User } from "@/domain/users/user.types";
 import type { UserInterest } from "@/domain/users/profile.types";
 
 const globalStore = globalThis as typeof globalThis & {
-  __brewfriendsMemory?: {
+  __budemMemory?: {
     users: Map<string, User>;
     usersByTelegramId: Map<string, string>;
     interests: Map<string, UserInterest>;
@@ -10,14 +10,14 @@ const globalStore = globalThis as typeof globalThis & {
 };
 
 function store() {
-  if (!globalStore.__brewfriendsMemory) {
-    globalStore.__brewfriendsMemory = {
+  if (!globalStore.__budemMemory) {
+    globalStore.__budemMemory = {
       users: new Map(),
       usersByTelegramId: new Map(),
       interests: new Map(),
     };
   }
-  return globalStore.__brewfriendsMemory;
+  return globalStore.__budemMemory;
 }
 
 export const memoryStore = {

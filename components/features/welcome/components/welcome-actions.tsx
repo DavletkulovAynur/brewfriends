@@ -56,7 +56,7 @@ export function WelcomeActions({
                     href="/terms"
                     className="text-center text-[14px] leading-5 text-[#1e493b] underline underline-offset-2"
                 >
-                    с условиями использования Brewfriends.
+                    с условиями использования Budem.
                 </Link>
                 {showTermsWarning && (
                     <p role="alert" className="text-center text-[13px] leading-5 text-red-600">

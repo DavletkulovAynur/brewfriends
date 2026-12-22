@@ -13,12 +13,12 @@ export default async function AdminCafesPage() {
             <header className="border-b border-stone-200 bg-white">
                 <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
                     <Link className="flex items-center gap-3" href="/admin">
-                        <span className="flex size-10 items-center justify-center rounded-md bg-emerald-900 text-white">
+                        <span className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
                             <Coffee aria-hidden="true" className="size-5" />
                         </span>
                         <span>
-                            <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">
-                                Brewfriends
+                            <span className="block text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                                Budem
                             </span>
                             <span className="mt-1 block text-sm text-stone-500">Администрирование</span>
                         </span>
@@ -29,14 +29,14 @@ export default async function AdminCafesPage() {
 
             <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
                 <Link
-                    className="inline-flex items-center gap-2 text-sm font-medium text-stone-600 transition hover:text-emerald-900"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-stone-600 transition hover:text-primary"
                     href="/admin"
                 >
                     <ArrowLeft aria-hidden="true" className="size-4" />
                     Панель администратора
                 </Link>
                 <div className="mt-7">
-                    <p className="text-sm font-medium text-emerald-800">Справочник мест</p>
+                    <p className="text-sm font-medium text-primary">Справочник мест</p>
                     <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Кафе</h1>
                 </div>
                 <CafeManager />

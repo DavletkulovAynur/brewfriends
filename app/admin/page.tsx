@@ -45,8 +45,8 @@ export default async function AdminPage() {
             <header className="border-b border-stone-200 bg-white">
                 <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
                     <div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">
-                            Brewfriends
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                            Budem
                         </p>
                         <p className="mt-1 text-sm text-stone-500">Администрирование</p>
                     </div>
@@ -57,14 +57,14 @@ export default async function AdminPage() {
             <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="text-sm font-medium text-emerald-800">Обзор</p>
+                        <p className="text-sm font-medium text-primary">Обзор</p>
                         <h1 className="mt-2 text-3xl font-semibold tracking-normal sm:text-4xl">
                             Панель администратора
                         </h1>
                     </div>
                     <span
                         className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium ${overview
-                            ? "bg-emerald-100 text-emerald-900"
+                            ? "bg-primary/10 text-primary"
                             : "bg-amber-100 text-amber-900"
                             }`}
                     >
@@ -87,7 +87,7 @@ export default async function AdminPage() {
                         <article key={label} className="min-h-40 bg-white p-6 sm:p-7">
                             <div className="flex items-center justify-between">
                                 <p className="text-sm font-medium text-stone-600">{label}</p>
-                                <Icon aria-hidden="true" className="size-4 text-emerald-800" />
+                                <Icon aria-hidden="true" className="size-4 text-primary" />
                             </div>
                             <p className="mt-7 text-4xl font-semibold tabular-nums">
                                 {value ?? "—"}
@@ -103,7 +103,7 @@ export default async function AdminPage() {
                             <p className="mt-1 text-sm text-stone-600">Управление кафе и их координатами</p>
                         </div>
                         <Link
-                            className="inline-flex h-10 items-center gap-2 rounded-md bg-emerald-800 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900"
+                            className="inline-flex h-10 items-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
                             href="/admin/cafes"
                         >
                             Управлять кафе

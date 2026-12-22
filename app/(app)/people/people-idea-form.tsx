@@ -72,7 +72,7 @@ export function PeopleIdeaForm() {
             {feedback ? (
                 <p
                     aria-live="polite"
-                    className={feedback.type === "success" ? "text-sm text-emerald-700" : "text-sm text-destructive"}
+                    className={feedback.type === "success" ? "text-sm text-primary" : "text-sm text-destructive"}
                     role="status"
                 >
                     {feedback.message}

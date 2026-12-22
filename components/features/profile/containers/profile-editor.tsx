@@ -63,7 +63,7 @@ export function ProfileEditor() {
     }
 
     if (authStatus !== "authenticated") {
-        return <p className="p-6 text-sm text-muted-foreground">Open Brewfriends in Telegram to edit your profile.</p>;
+        return <p className="p-6 text-sm text-muted-foreground">Open Budem in Telegram to edit your profile.</p>;
     }
 
     if (profileQuery.isLoading) {

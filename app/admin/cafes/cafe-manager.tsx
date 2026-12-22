@@ -195,7 +195,7 @@ export function CafeManager() {
                     <label className="block space-y-1.5 text-sm font-medium text-stone-700">
                         Название
                         <input
-                            className="h-10 w-full rounded-md border border-stone-300 px-3 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                            className="h-10 w-full rounded-md border border-stone-300 px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                             maxLength={160}
                             onChange={(event) => setForm({ ...form, name: event.target.value })}
                             required
@@ -205,7 +205,7 @@ export function CafeManager() {
                     <label className="block space-y-1.5 text-sm font-medium text-stone-700">
                         Адрес
                         <input
-                            className="h-10 w-full rounded-md border border-stone-300 px-3 outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                            className="h-10 w-full rounded-md border border-stone-300 px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                             maxLength={500}
                             onChange={(event) => setForm({ ...form, address: event.target.value })}
                             required
@@ -216,7 +216,7 @@ export function CafeManager() {
                         <label className="block space-y-1.5 text-sm font-medium text-stone-700">
                             Широта
                             <input
-                                className="h-10 w-full rounded-md border border-stone-300 px-3 tabular-nums outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                                className="h-10 w-full rounded-md border border-stone-300 px-3 tabular-nums outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 max={90}
                                 min={-90}
                                 onChange={(event) => setForm({ ...form, lat: Number(event.target.value) })}
@@ -229,7 +229,7 @@ export function CafeManager() {
                         <label className="block space-y-1.5 text-sm font-medium text-stone-700">
                             Долгота
                             <input
-                                className="h-10 w-full rounded-md border border-stone-300 px-3 tabular-nums outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15"
+                                className="h-10 w-full rounded-md border border-stone-300 px-3 tabular-nums outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                                 max={180}
                                 min={-180}
                                 onChange={(event) => setForm({ ...form, lng: Number(event.target.value) })}
@@ -241,7 +241,7 @@ export function CafeManager() {
                         </label>
                     </div>
                     <button
-                        className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-emerald-800 px-4 text-sm font-semibold text-white transition hover:bg-emerald-900 disabled:opacity-60"
+                        className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
                         disabled={isSaving}
                         type="submit"
                     >
