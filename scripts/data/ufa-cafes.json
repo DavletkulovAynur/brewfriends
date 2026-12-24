@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cafe_surf_coffee_marten_ufa_ul_aksakova_18",
+    "name": "Surf Coffee x Marten",
+    "address": "Уфа, ул. Аксакова, 18",
+    "lat": 54.722916,
+    "lng": 55.933365,
+    "sourceUrl": "https://yandex.com/maps/org/surf_coffee_x_marten/50537945242/"
+  },
+  {
+    "id": "cafe_surf_coffee_honey_ufa_ul_oktyabrskoy_revolyutsii_9",
+    "name": "Surf Coffee x Honey",
+    "address": "Уфа, ул. Октябрьской Революции, 9",
+    "lat": 54.723782,
+    "lng": 55.951091,
+    "sourceUrl": "https://yandex.com/maps/org/surf_coffee_x_honey/207269873558/"
+  },
+  {
+    "id": "cafe_kumpan_ufa_prospekt_oktyabrya_88",
+    "name": "Kumpan",
+    "address": "Уфа, проспект Октября, 88",
+    "lat": 54.766268,
+    "lng": 56.019062,
+    "sourceUrl": "https://yandex.com/maps/org/kumpan/41797486252/"
+  },
+  {
+    "id": "cafe_aloha_coffee_ufa_ul_lenina_66",
+    "name": "Aloha Coffee",
+    "address": "Уфа, ул. Ленина, 66",
+    "lat": 54.732688,
+    "lng": 55.950764,
+    "sourceUrl": "https://yandex.com/maps/org/aloha/186276003624/"
+  },
+  {
+    "id": "cafe_kshishtof_ufa_ul_chernyshevskogo_88_1",
+    "name": "Кшиштоф",
+    "address": "Уфа, ул. Чернышевского, 88/1",
+    "lat": 54.728216,
+    "lng": 55.947123,
+    "sourceUrl": "https://yandex.com/maps/org/kshishtof/48683819535/"
+  },
+  {
+    "id": "cafe_kahua_ufa_ul_karla_marksa_25",
+    "name": "Kahua",
+    "address": "Уфа, ул. Карла Маркса, 25",
+    "lat": 54.726481,
+    "lng": 55.940929,
+    "sourceUrl": "https://yandex.com/maps/org/kahua/100908864389/"
+  },
+  {
+    "id": "cafe_buno_ufa_ul_rudolfa_nureeva_1",
+    "name": "Buno",
+    "address": "Уфа, ул. Рудольфа Нуреева, 1",
+    "lat": 54.754848,
+    "lng": 56.028787,
+    "sourceUrl": "https://yandex.com/maps/org/buno/222933552550/"
+  }
+]
