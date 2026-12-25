@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Clock, MapPin } from "lucide-react";
-import { formatEventDateLabel } from "@/domain/events/event.logic";
+import { formatEventAddress, formatEventDateLabel } from "@/domain/events/event.logic";
 import type { BentoEvent } from "@/components/features/events/types/bento-event.types";
 
 type EventListCardProps = {
@@ -14,7 +14,7 @@ export function EventListCard({ event }: EventListCardProps) {
     <Link href={`/events/${event.id}`} className="block">
       <article className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-3.5 transition-transform active:scale-[0.98] dark:border-zinc-800 dark:bg-zinc-950">
         <div className="flex items-start justify-between gap-3">
-          <h2 className="min-w-0 flex-1 text-base font-semibold leading-5">
+          <h2 className="min-w-0 flex-1 text-[16px] font-semibold leading-5">
             {event.title}
           </h2>
           <span className="shrink-0 rounded-lg bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
@@ -29,9 +29,11 @@ export function EventListCard({ event }: EventListCardProps) {
               {event.time}
             </p>
           ) : null}
-          <p className="flex items-center gap-2">
+          <p className="flex min-w-0 items-center gap-2 text-[14px] leading-5">
             <MapPin className="size-3.5 shrink-0" strokeWidth={1.5} />
-            {event.location}
+            <span className="truncate" title={event.location}>
+              {formatEventAddress(event.location)}
+            </span>
           </p>
         </div>
       </article>

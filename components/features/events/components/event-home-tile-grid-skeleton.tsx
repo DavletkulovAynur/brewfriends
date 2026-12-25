@@ -6,7 +6,7 @@ function EventCardSkeleton({ detailsBelow = false }: { detailsBelow?: boolean })
         return (
             <div className="flex w-full flex-col gap-2">
                 <Skeleton className="aspect-[9/16] w-full rounded-2xl" />
-                <div className="flex flex-col gap-1.5">
+                <div className="flex flex-col gap-1">
                     <Skeleton className="h-4 w-2/3" />
                     <Skeleton className="h-4 w-4/5" />
                     <Skeleton className="h-4 w-3/4" />
@@ -30,8 +30,8 @@ function EventCardSkeleton({ detailsBelow = false }: { detailsBelow?: boolean })
 
 export function EventHomeTileGridSkeleton() {
     return (
-        <div className="grid grid-cols-2 gap-3" aria-label="Загрузка встреч" aria-busy="true">
-            <div className="flex flex-col gap-3" aria-hidden="true">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-6" aria-label="Загрузка встреч" aria-busy="true">
+            <div className="flex flex-col gap-6" aria-hidden="true">
                 <EventCardSkeleton />
                 <EventCardSkeleton />
             </div>
@@ -42,7 +42,7 @@ export function EventHomeTileGridSkeleton() {
             <div className="flex items-center" aria-hidden="true">
                 <EventCardSkeleton detailsBelow />
             </div>
-            <div className="flex flex-col gap-3" aria-hidden="true">
+            <div className="flex flex-col gap-6" aria-hidden="true">
                 <EventCardSkeleton />
                 <EventCardSkeleton />
             </div>

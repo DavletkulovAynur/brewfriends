@@ -55,6 +55,7 @@ export function EventDetails({ event, eyebrow, metadata, contentSections, sharea
 
     const mapEmbedUrl = `https://yandex.ru/map-widget/v1/?text=${encodeURIComponent(event.location)}&z=14`;
     const dateParts = getDateParts(event.date);
+    const isPoster = Boolean(event.imageUrl?.startsWith("/events/covers/"));
     const startTime = event.time?.split(/[–—-]/, 1)[0].trim() || "Уточняется";
     const fallbackColor = {
         amber: "bg-amber-100",
@@ -105,7 +106,7 @@ export function EventDetails({ event, eyebrow, metadata, contentSections, sharea
                             className="absolute inset-0 size-full object-cover"
                         />
                     ) : event.imageUrl ? (
-                        <Image src={event.imageUrl} alt="" fill sizes="30vw" className="object-cover" />
+                        <Image src={event.imageUrl} alt="" fill sizes="30vw" className={isPoster ? "object-contain" : "object-cover"} />
                     ) : (
                         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-white/10 to-black/5">
                             <CalendarDays className="size-8 text-foreground/50" strokeWidth={1.5} aria-hidden="true" />

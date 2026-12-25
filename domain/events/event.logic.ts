@@ -9,6 +9,16 @@ function parseEventDate(isoDate: string): Date {
 
 export const EVENT_DURATIONS = [30, 60, 120, 180, 1440] as const;
 
+// Compact card label only; keep the full location for event details and maps.
+export function formatEventAddress(location: string): string {
+  const parts = location.split(",").map((part) => part.trim()).filter(Boolean);
+  const cityIndex = parts.findIndex((part) => /^(?:г\.?\s*)?Уфа$/i.test(part));
+
+  return cityIndex >= 0 && cityIndex < parts.length - 1
+    ? parts.slice(cityIndex + 1).join(", ")
+    : location.trim();
+}
+
 export function isValidEventSchedule(startDate: unknown, durationMinutes: unknown): boolean {
   if (startDate !== null && startDate !== undefined) {
     if (typeof startDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return false;

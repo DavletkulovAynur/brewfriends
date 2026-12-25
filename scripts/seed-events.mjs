@@ -1,47 +1,123 @@
+import { access, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { config } from "dotenv";
 import { neon } from "@neondatabase/serverless";
 
-config({ path: ".env.local" });
-config();
+config({ path: ".env.local", quiet: true });
+config({ quiet: true });
 
-const sql = neon(process.env.DATABASE_URL);
+// Preview: npm run db:seed
+// Replace the first three legacy seeds: npm run db:seed -- --apply
+// Dates and descriptions are editorial examples for this project,
+// not a verified venue schedule. Times include Ufa's UTC+5 offset.
+const legacyIds = ["seed-1", "seed-2", "seed-3"];
 
-// day offset from today, start hour, duration in hours
-const seed = [
-  { id: "seed-1", title: "Coffee & Code", location: "Starbucks, Невский", color: "amber", day: 1 + 7, hour: 14, hours: 1.5, imageUrl: "/events/1.jpg", description: "Работаем и общаемся за кофе. Берите ноутбуки." },
-  { id: "seed-2", title: "Morning Brew", location: "Double B", color: "sky", day: 2 + 7, hour: 10, hours: 1, imageUrl: "/events/2.jpg", description: "Утренняя встреча за кофе перед рабочим днём." },
-  { id: "seed-3", title: "Latte & Learn", location: "Surf Coffee", color: "rose", day: 3 + 7, hour: 18, hours: 1, imageUrl: "/events/3.jpg", videoUrl: "/events/test.mp4", description: "Короткие доклады участников и обсуждение." },
-  { id: "seed-4", title: "Espresso Talks", location: "Skuratov Coffee", color: "amber", day: 4 + 7, hour: 12, hours: 1, imageUrl: "/events/4.jpg", description: "Разговоры о кофе и не только." },
-  { id: "seed-5", title: "Flat White Friday", location: "Starbucks, Московский", color: "sky", day: 5 + 7, hour: 17.5, hours: 1.5, imageUrl: "/events/5.jpg", description: "Пятничная встреча, чтобы завершить неделю." },
-  { id: "seed-6", title: "Cappuccino & Chat", location: "Double B", color: "rose", day: 6 + 7, hour: 11, hours: 1.5, imageUrl: "/events/6.jpg", description: "Неформальное общение за капучино." },
-];
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.some((arg) => arg !== "--apply")) {
+    throw new Error("Usage: node scripts/seed-events.mjs [--apply]");
+  }
+  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 
-function at(day, hour) {
-  const date = new Date();
-  date.setUTCDate(date.getUTCDate() + day);
-  // Local event time in Moscow (UTC+3).
-  date.setUTCHours(0, 0, 0, 0);
-  return new Date(date.getTime() + (hour - 3) * 3600 * 1000);
-}
+  const events = JSON.parse(await readFile(new URL("./data/ufa-events.json", import.meta.url), "utf8"));
+  const ids = new Set();
+  for (const event of events) {
+    const start = Date.parse(event.startsAt);
+    const end = Date.parse(event.endsAt);
+    if (
+      !event.id || event.id.startsWith("seed-") || ids.has(event.id) ||
+      !event.title?.trim() || !event.description?.trim() || !event.placeId ||
+      !Number.isFinite(start) || !Number.isFinite(end) || end <= start ||
+      !/([+-]\d{2}:\d{2}|Z)$/.test(event.startsAt) ||
+      !/([+-]\d{2}:\d{2}|Z)$/.test(event.endsAt) ||
+      !event.imageUrl?.startsWith("/events/covers/") ||
+      event.imageUrl.includes("..") || !["amber", "sky", "rose"].includes(event.color)
+    ) {
+      throw new Error(`Invalid or duplicate event: ${event.id}`);
+    }
+    ids.add(event.id);
+    await access(new URL(`../public${event.imageUrl}`, import.meta.url));
+  }
 
-for (const event of seed) {
-  await sql.query(
-    `INSERT INTO events (id, title, description, location, starts_at, ends_at, image_url, video_url, color)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-     ON CONFLICT (id) DO UPDATE SET image_url = EXCLUDED.image_url, video_url = EXCLUDED.video_url, starts_at = EXCLUDED.starts_at, ends_at = EXCLUDED.ends_at`,
-    [
-      event.id,
-      event.title,
-      event.description,
-      event.location,
-      at(event.day, event.hour).toISOString(),
-      at(event.day, event.hour + event.hours).toISOString(),
-      event.imageUrl ?? null,
-      event.videoUrl ?? null,
-      event.color,
-    ],
+  const sql = neon(process.env.DATABASE_URL);
+  const places = await sql.query(
+    "SELECT id, name, address FROM places WHERE id = ANY($1::text[])",
+    [events.map((event) => event.placeId)],
   );
+  const records = events.map((event) => {
+    const place = places.find((row) => row.id === event.placeId);
+    if (!place) throw new Error(`Place not found: ${event.placeId}`);
+    return {
+      id: event.id,
+      title: event.title,
+      description: event.description,
+      location: `${place.name}, ${place.address}`,
+      starts_at: new Date(event.startsAt).toISOString(),
+      ends_at: new Date(event.endsAt).toISOString(),
+      image_url: event.imageUrl,
+      video_url: null,
+      color: event.color,
+    };
+  });
+  const before = await sql.query(
+    "SELECT * FROM events WHERE id = ANY($1::text[]) ORDER BY id",
+    [[...legacyIds, ...ids]],
+  );
+
+  if (!args.includes("--apply")) {
+    console.log(JSON.stringify({
+      mode: "preview",
+      toDelete: before.filter((row) => legacyIds.includes(row.id)).map((row) => ({ id: row.id, title: row.title })),
+      toUpsert: records,
+    }, null, 2));
+    return;
+  }
+
+  const backupDirectory = await mkdtemp(join(tmpdir(), "budem-events-"));
+  const backupPath = join(backupDirectory, "before.json");
+  await writeFile(backupPath, JSON.stringify(before, null, 2), { mode: 0o600 });
+
+  // Commit together. Other events and user-created event_posts stay untouched.
+  // Re-running updates these three records without duplicates.
+  const [removed, saved] = await sql.transaction([
+    sql.query("DELETE FROM events WHERE id = ANY($1::text[]) RETURNING id", [legacyIds]),
+    sql.query(
+      `INSERT INTO events (id, title, description, location, starts_at, ends_at, image_url, video_url, color)
+       SELECT id, title, description, location, starts_at, ends_at, image_url, video_url, color
+       FROM jsonb_to_recordset($1::jsonb) AS event(
+         id text, title text, description text, location text,
+         starts_at timestamptz, ends_at timestamptz,
+         image_url text, video_url text, color text
+       )
+       ON CONFLICT (id) DO UPDATE SET
+         title = EXCLUDED.title,
+         description = EXCLUDED.description,
+         location = EXCLUDED.location,
+         starts_at = EXCLUDED.starts_at,
+         ends_at = EXCLUDED.ends_at,
+         image_url = EXCLUDED.image_url,
+         video_url = EXCLUDED.video_url,
+         color = EXCLUDED.color
+       RETURNING id, title, location, starts_at, ends_at, image_url, video_url`,
+      [JSON.stringify(records)],
+    ),
+  ]);
+  console.log(JSON.stringify({ deleted: removed.length, saved: saved.length, backupPath, events: saved }, null, 2));
 }
 
-const [{ count }] = await sql.query("SELECT count(*)::int AS count FROM events");
-console.log(`events in table: ${count}`);
+main().catch((error) => {
+  let message = String(error.message);
+  const connectionString = process.env.DATABASE_URL;
+  if (connectionString) {
+    message = message.replaceAll(connectionString, "[redacted]");
+    try {
+      const url = new URL(connectionString);
+      for (const secret of [url.username, url.password, decodeURIComponent(url.password)]) {
+        if (secret) message = message.replaceAll(secret, "[redacted]");
+      }
+    } catch { /* Invalid connection strings should not expose credentials. */ }
+  }
+  console.error(message);
+  process.exitCode = 1;
+});

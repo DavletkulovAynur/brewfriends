@@ -72,7 +72,12 @@ export const eventRepository = {
       .where(
         sql`${events.startsAt} is null or coalesce(${events.endsAt}, ${events.startsAt}) >= now()`,
       )
-      .orderBy(asc(events.startsAt));
+      // Keep curated venue events ahead of the remaining legacy demo cards.
+      .orderBy(
+        sql`case when ${events.id} like 'seed-%' then 1 else 0 end`,
+        asc(events.startsAt),
+        asc(events.id),
+      );
     return rows.map(toEvent);
   },
 

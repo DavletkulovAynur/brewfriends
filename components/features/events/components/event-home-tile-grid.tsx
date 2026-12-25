@@ -8,8 +8,8 @@ export function EventHomeTileGrid({ events }: { events: BentoEvent[] }) {
     const finalTileEvents = events.slice(3, HOME_EVENT_TILE_COUNT);
 
     return (
-        <div className="grid grid-cols-2 gap-3">
-            <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-6">
+            <div className="flex flex-col gap-6">
                 {events.slice(0, 2).map((event) => (
                     <EventBentoCard key={event.id} event={event} />
                 ))}
@@ -26,7 +26,7 @@ export function EventHomeTileGrid({ events }: { events: BentoEvent[] }) {
                 </div>
             ) : null}
             {finalTileEvents.length > 1 ? (
-                <div className="flex flex-col gap-3">
+                <div className="flex flex-col gap-6">
                     {finalTileEvents.slice(1).map((event) => (
                         <EventBentoCard key={event.id} event={event} />
                     ))}
