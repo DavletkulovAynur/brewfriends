@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Coffee, MapPin } from "lucide-react";
 import type { Map as LeafletMap } from "leaflet";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { useCafesQuery } from "@/components/features/people/api/cafes.query";
+import { useCafesQuery } from "@/components/features/cafes/api/cafes.query";
 import type { Cafe } from "@/domain/cafes/cafe.types";
 
 function isMamaVaritKofe(cafe: Cafe) {

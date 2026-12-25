@@ -28,7 +28,7 @@ async function main() {
   }
 
   const sql = neon(process.env.DATABASE_URL);
-  const existing = await sql.query("SELECT id, name, address FROM cafes");
+  const existing = await sql.query("SELECT id, name, address FROM places WHERE type = 'cafe'");
   const normalize = (value) => value.trim().toLowerCase();
   const matches = (row, cafe) => row.id === cafe.id || (
     normalize(row.name) === normalize(cafe.name) && normalize(row.address) === normalize(cafe.address)
@@ -42,13 +42,14 @@ async function main() {
 
   // A single atomic insert; existing rows are kept and repeated runs add no duplicates.
   const inserted = await sql.query(
-    `INSERT INTO cafes (id, name, address, lat, lng)
-     SELECT candidate.id, candidate.name, candidate.address, candidate.lat, candidate.lng
+    `INSERT INTO places (id, type, name, address, lat, lng)
+     SELECT candidate.id, 'cafe', candidate.name, candidate.address, candidate.lat, candidate.lng
      FROM jsonb_to_recordset($1::jsonb)
        AS candidate(id text, name text, address text, lat real, lng real)
      WHERE NOT EXISTS (
-       SELECT 1 FROM cafes existing
-       WHERE lower(trim(existing.name)) = lower(trim(candidate.name))
+       SELECT 1 FROM places existing
+       WHERE existing.type = 'cafe'
+         AND lower(trim(existing.name)) = lower(trim(candidate.name))
          AND lower(trim(existing.address)) = lower(trim(candidate.address))
      )
      ON CONFLICT (id) DO NOTHING
@@ -56,7 +57,7 @@ async function main() {
     [JSON.stringify(cafes)],
   );
 
-  const saved = await sql.query("SELECT id, name, address, lat, lng FROM cafes ORDER BY name, address");
+  const saved = await sql.query("SELECT id, name, address, lat, lng FROM places WHERE type = 'cafe' ORDER BY name, address");
   for (const cafe of cafes) {
     const row = saved.find((item) => matches(item, cafe));
     if (!row || Math.abs(row.lat - cafe.lat) > 0.00001 || Math.abs(row.lng - cafe.lng) > 0.00001) {

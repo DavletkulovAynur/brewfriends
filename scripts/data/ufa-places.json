@@ -1,0 +1,82 @@
+[
+  {
+    "id": "place_coworking_timeoffice_ufa_karla_marksa_15_2",
+    "type": "coworking",
+    "name": "ТаймОфис",
+    "address": "Уфа, ул. Карла Маркса, 15/2",
+    "lat": 54.724229,
+    "lng": 55.938369,
+    "sourceUrl": "https://timeoffice.club/locations",
+    "mapUrl": "https://yandex.com/maps/org/time_office/32039027305/"
+  },
+  {
+    "id": "place_coworking_timeoffice_ufa_kavkazskaya_12",
+    "type": "coworking",
+    "name": "ТаймОфис",
+    "address": "Уфа, ул. Кавказская, 12",
+    "lat": 54.706706,
+    "lng": 55.976712,
+    "sourceUrl": "https://timeoffice.club/locations",
+    "mapUrl": "https://yandex.com/maps/org/time_office/1477910851/"
+  },
+  {
+    "id": "place_coworking_light_office_ufa_sverdlova_90",
+    "type": "coworking",
+    "name": "Light Office",
+    "address": "Уфа, ул. Свердлова, 90",
+    "lat": 54.725304,
+    "lng": 55.938241,
+    "sourceUrl": "https://tsksv.ru/shops/coworking/",
+    "mapUrl": "https://yandex.com/maps/org/light_office/3716447874/"
+  },
+  {
+    "id": "place_coworking_ludi_ufa_generala_gorbatova_2",
+    "type": "coworking",
+    "name": "Люди",
+    "address": "Уфа, ул. Генерала Горбатова, 2",
+    "lat": 54.717562,
+    "lng": 56.008159,
+    "sourceUrl": "https://www.ludi3000.ru/",
+    "mapUrl": "https://yandex.com/maps/org/ludi/85370824466/"
+  },
+  {
+    "id": "place_anticafe_papas_club_ufa_kavkazskaya_6_8",
+    "type": "anticafe",
+    "name": "Papa's Club",
+    "address": "Уфа, ул. Кавказская, 6/8",
+    "lat": 54.703138,
+    "lng": 55.977321,
+    "sourceUrl": "https://yandex.kz/maps/org/papa_s_club/1437486435/",
+    "mapUrl": "https://yandex.com/maps/org/papa_s_club/1437486435/"
+  },
+  {
+    "id": "place_anticafe_koteynaya_ufa_50_letiya_oktyabrya_26",
+    "type": "anticafe",
+    "name": "Котейная",
+    "address": "Уфа, ул. 50-летия Октября, 26",
+    "lat": 54.737708,
+    "lng": 55.97734,
+    "sourceUrl": "https://taplink.cc/catcafeufa",
+    "mapUrl": "https://yandex.com/maps/org/catcafeufa/71319425632/"
+  },
+  {
+    "id": "place_library_national_ufa_lenina_4",
+    "type": "library",
+    "name": "Национальная библиотека им. Ахмет-Заки Валиди",
+    "address": "Уфа, ул. Ленина, 4",
+    "lat": 54.720296,
+    "lng": 55.945572,
+    "sourceUrl": "https://www.bashnl.ru/",
+    "mapUrl": "https://yandex.com/maps/org/library/1062137764/"
+  },
+  {
+    "id": "place_library_central_ufa_komsomolskaya_138",
+    "type": "library",
+    "name": "Центральная городская библиотека",
+    "address": "Уфа, ул. Комсомольская, 138",
+    "lat": 54.759459,
+    "lng": 56.01647,
+    "sourceUrl": "https://ufa-lib.ru/cgb_info",
+    "mapUrl": "https://yandex.com/maps/org/library/36017541393/"
+  }
+]

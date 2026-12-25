@@ -1,4 +1,4 @@
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { hasAdminSession } from "@/server/admin/admin-auth";
@@ -13,7 +13,9 @@ export async function GET() {
   }
 
   try {
-    const cafes = await getDb().select().from(schema.cafes).orderBy(asc(schema.cafes.name));
+    const cafes = await getDb().select().from(schema.places)
+      .where(eq(schema.places.type, "cafe"))
+      .orderBy(asc(schema.places.name), asc(schema.places.address));
     return NextResponse.json({ cafes });
   } catch {
     return NextResponse.json({ error: "Не удалось загрузить кафе" }, { status: 500 });
@@ -39,8 +41,8 @@ export async function POST(request: Request) {
 
   try {
     const [cafe] = await getDb()
-      .insert(schema.cafes)
-      .values({ id: crypto.randomUUID(), ...input })
+      .insert(schema.places)
+      .values({ id: crypto.randomUUID(), type: "cafe", ...input })
       .returning();
     return NextResponse.json({ cafe }, { status: 201 });
   } catch {

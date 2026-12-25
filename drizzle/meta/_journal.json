@@ -127,6 +127,13 @@
       "when": 1796389200000,
       "tag": "0017_update_meetup_intents",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798105384181,
+      "tag": "0018_places_catalog",
+      "breakpoints": true
     }
   ]
 }

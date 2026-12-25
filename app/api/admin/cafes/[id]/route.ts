@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import { hasAdminSession } from "@/server/admin/admin-auth";
@@ -26,9 +26,9 @@ export async function PATCH(request: Request, context: RouteContext) {
   try {
     const { id } = await context.params;
     const [cafe] = await getDb()
-      .update(schema.cafes)
+      .update(schema.places)
       .set(input)
-      .where(eq(schema.cafes.id, id))
+      .where(and(eq(schema.places.id, id), eq(schema.places.type, "cafe")))
       .returning();
     if (!cafe) {
       return NextResponse.json({ error: "Кафе не найдено" }, { status: 404 });
@@ -50,9 +50,9 @@ export async function DELETE(_request: Request, context: RouteContext) {
   try {
     const { id } = await context.params;
     const [deleted] = await getDb()
-      .delete(schema.cafes)
-      .where(eq(schema.cafes.id, id))
-      .returning({ id: schema.cafes.id });
+      .delete(schema.places)
+      .where(and(eq(schema.places.id, id), eq(schema.places.type, "cafe")))
+      .returning({ id: schema.places.id });
     if (!deleted) {
       return NextResponse.json({ error: "Кафе не найдено" }, { status: 404 });
     }

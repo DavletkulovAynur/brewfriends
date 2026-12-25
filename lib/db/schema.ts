@@ -1,7 +1,9 @@
 import { sql } from "drizzle-orm";
 import { MEETUP_INTENTS } from "@/domain/users/meetup-intent";
+import { DATABASE_PLACE_TYPES } from "@/domain/places/place.types";
 import {
   boolean,
+  check,
   date,
   integer,
   pgTable,
@@ -141,6 +143,19 @@ export const cafes = pgTable("cafes", {
 });
 
 export type DbCafe = typeof cafes.$inferSelect;
+
+export const places = pgTable("places", {
+  id: text("id").primaryKey(),
+  type: text("type", { enum: DATABASE_PLACE_TYPES }).notNull(),
+  name: text("name").notNull(),
+  address: text("address").notNull(),
+  lat: real("lat").notNull(),
+  lng: real("lng").notNull(),
+}, (table) => [
+  check("places_type_check", sql`${table.type} in ('cafe', 'coworking', 'anticafe', 'library')`),
+]);
+
+export type DbPlace = typeof places.$inferSelect;
 
 export const peopleSuggestions = pgTable("people_suggestions", {
   id: text("id")

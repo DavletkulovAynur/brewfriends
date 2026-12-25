@@ -1,4 +1,4 @@
-import { asc } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { getDb, isDbConfigured, schema } from "@/lib/db";
 import type { Cafe } from "@/domain/cafes/cafe.types";
@@ -11,14 +11,15 @@ export async function GET() {
   try {
     const cafes: Cafe[] = await getDb()
       .select({
-        id: schema.cafes.id,
-        name: schema.cafes.name,
-        address: schema.cafes.address,
-        lat: schema.cafes.lat,
-        lng: schema.cafes.lng,
+        id: schema.places.id,
+        name: schema.places.name,
+        address: schema.places.address,
+        lat: schema.places.lat,
+        lng: schema.places.lng,
       })
-      .from(schema.cafes)
-      .orderBy(asc(schema.cafes.name), asc(schema.cafes.address));
+      .from(schema.places)
+      .where(eq(schema.places.type, "cafe"))
+      .orderBy(asc(schema.places.name), asc(schema.places.address));
 
     return NextResponse.json({ cafes }, { headers: { "Cache-Control": "no-store" } });
   } catch {

@@ -5,6 +5,8 @@ import { Check, MapPin, MapPinOff, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { usePlacesQuery } from "@/components/features/places/api/places.query";
+import { isDatabasePlaceType } from "@/domain/places/place.types";
 import {
     formatLocation,
     parseLocation,
@@ -12,6 +14,7 @@ import {
     placeTypes,
     type CatalogPlaceType,
     type LocationType,
+    type Place,
 } from "@/components/features/events/helpers/event-location";
 
 type EventLocationPickerProps = {
@@ -20,14 +23,24 @@ type EventLocationPickerProps = {
 };
 
 export function EventLocationPicker({ value, onChange }: EventLocationPickerProps) {
+    const placesQuery = usePlacesQuery();
     const selected = parseLocation(value);
     const [catalogType, setCatalogType] = useState<CatalogPlaceType | null>(null);
     const [search, setSearch] = useState("");
     const [customOpen, setCustomOpen] = useState(false);
     const [customDraft, setCustomDraft] = useState("");
-    const places = catalogType
-        ? placeCatalog[catalogType].filter((place) => `${place.name} ${place.area}`.toLocaleLowerCase("ru-RU").includes(search.trim().toLocaleLowerCase("ru-RU")))
-        : [];
+    const isDatabaseCatalog = isDatabasePlaceType(catalogType);
+    const catalogPlaces: Place[] = isDatabaseCatalog
+        ? (placesQuery.data ?? []).filter((place) => place.type === catalogType).map((place) => ({
+            id: place.id,
+            name: place.name,
+            area: place.address,
+            value: `${place.name}, ${place.address}`,
+        }))
+        : catalogType ? placeCatalog[catalogType] : [];
+    const places = catalogPlaces.filter((place) => `${place.name} ${place.area}`.toLocaleLowerCase("ru-RU").includes(search.trim().toLocaleLowerCase("ru-RU")));
+    const catalogLoading = isDatabaseCatalog && !placesQuery.data && placesQuery.isPending;
+    const catalogError = isDatabaseCatalog && !placesQuery.data && placesQuery.isError;
 
     function openCatalog(type: CatalogPlaceType) {
         setSearch("");
@@ -56,8 +69,8 @@ export function EventLocationPicker({ value, onChange }: EventLocationPickerProp
     }
 
     const selectedCatalogType = selected.type === "none" || selected.type === "custom" ? null : selected.type;
-    const currentLabel = selectedCatalogType
-        ? placeTypes.find((type) => type.value === selectedCatalogType)?.label.toLocaleLowerCase("ru-RU")
+    const currentLabel = catalogType
+        ? placeTypes.find((type) => type.value === catalogType)?.label.toLocaleLowerCase("ru-RU")
         : "";
 
     return (
@@ -135,39 +148,48 @@ export function EventLocationPicker({ value, onChange }: EventLocationPickerProp
             </Sheet>
 
             <Sheet open={catalogType !== null} onOpenChange={(open) => { if (!open) setCatalogType(null); }}>
-                <SheetContent side="bottom" showCloseButton={false} aria-describedby={undefined} className="max-h-[80dvh] gap-0 overflow-y-auto rounded-t-2xl px-6 pb-6 pt-6 sm:mx-auto sm:max-w-lg">
-                    <SheetHeader className="p-0 text-left">
+                <SheetContent side="bottom" showCloseButton={false} aria-describedby={undefined} className="max-h-[80dvh] gap-0 overflow-hidden rounded-t-2xl px-6 pb-6 pt-6 sm:mx-auto sm:max-w-lg">
+                    <SheetHeader className="shrink-0 p-0 text-left">
                         <SheetTitle className="text-lg font-semibold">{currentLabel ? `Выбрать: ${currentLabel}` : "Выбрать место"}</SheetTitle>
                         <SheetDescription>Уфа</SheetDescription>
                     </SheetHeader>
-                    <label className="relative mt-5 block">
+                    <label className="relative mt-5 block shrink-0">
                         <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                         <Input
                             type="search"
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
-                            placeholder="Поиск по названию или району"
+                            placeholder={isDatabaseCatalog ? "Поиск по названию или адресу" : "Поиск по названию или району"}
                             aria-label="Поиск мест"
                             className="pl-9"
                         />
                     </label>
-                    <div className="mt-5 flex flex-col divide-y divide-border">
+                    <div className="mt-5 flex min-h-0 flex-col divide-y divide-border overflow-y-auto">
+                        {catalogLoading ? <p role="status" className="py-8 text-center text-sm text-muted-foreground">Загружаем места...</p> : null}
+                        {catalogError ? (
+                            <div className="flex flex-col items-center gap-3 py-8">
+                                <p role="alert" className="text-center text-sm text-destructive">Не удалось загрузить места</p>
+                                <Button type="button" variant="outline" disabled={placesQuery.isFetching} onClick={() => void placesQuery.refetch()}>Повторить</Button>
+                            </div>
+                        ) : null}
                         {places.map((place) => (
                             <button
-                                key={place.name}
+                                key={place.id ?? `${place.name}-${place.area}`}
                                 type="button"
-                                aria-pressed={selected.type === catalogType && selected.name === place.name}
-                                onClick={() => catalogType && selectPlace(catalogType, place.name)}
-                                className="flex min-h-18 items-center gap-3 py-3 text-left"
+                                aria-pressed={selected.type === catalogType && selected.name === (place.value ?? place.name)}
+                                onClick={() => catalogType && selectPlace(catalogType, place.value ?? place.name)}
+                                className="flex min-h-18 shrink-0 items-center gap-3 py-3 text-left"
                             >
                                 <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><MapPin className="size-5" aria-hidden="true" /></span>
                                 <span className="min-w-0 flex-1"><span className="block font-semibold">{place.name}</span><span className="mt-1 block text-xs text-muted-foreground">{place.area}</span></span>
-                                {selected.type === catalogType && selected.name === place.name ? <Check className="size-5 shrink-0 text-primary" aria-hidden="true" /> : null}
+                                {selected.type === catalogType && selected.name === (place.value ?? place.name) ? <Check className="size-5 shrink-0 text-primary" aria-hidden="true" /> : null}
                             </button>
                         ))}
-                        {places.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">Ничего не найдено</p> : null}
+                        {!catalogLoading && !catalogError && places.length === 0 ? (
+                            <p className="py-8 text-center text-sm text-muted-foreground">{isDatabaseCatalog && !search.trim() ? "Мест пока нет" : "Ничего не найдено"}</p>
+                        ) : null}
                     </div>
-                    <Button type="button" variant="outline" className="mt-5" onClick={() => setCatalogType(null)}>Отмена</Button>
+                    <Button type="button" variant="outline" className="mt-5 shrink-0" onClick={() => setCatalogType(null)}>Отмена</Button>
                 </SheetContent>
             </Sheet>
         </>
